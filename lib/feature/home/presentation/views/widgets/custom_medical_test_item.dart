@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:health/core/utils/app_assets.dart';
+import 'package:health/core/utils/app_colors.dart';
+
+import 'custom_ring_bottom.dart';
+
+class CustomMedicalTestItem extends StatelessWidget {
+  const CustomMedicalTestItem({
+    super.key,
+    required this.index,
+  });
+  final int index;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 178,
+      height: 165,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 6,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Text(
+                  '35664',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primaryColor,
+                  ),
+                ),
+                Spacer(),
+                Text('رقم الحجز'),
+                SizedBox(width: 8),
+                Image.asset(
+                  'assets/icons/doctor_service1.png',
+                  width: 20,
+                  height: 20,
+                ),
+              ],
+            ),
+            SizedBox(height: 6),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text('02:25 م'),
+                SizedBox(width: 8),
+
+                Image.asset(
+                  AppAssets.timerIcon,
+                  width: 20,
+                  height: 20,
+                ),
+              ],
+            ),
+            SizedBox(height: 6),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text('25-02-2025 '),
+                SizedBox(width: 8),
+
+                Image.asset(
+                  AppAssets.safetyDataIcon,
+                  width: 20,
+                  height: 20,
+                ),
+              ],
+            ),
+            SizedBox(height: 13),
+            CustomRingBottom(
+              title: index == 0
+                  ? 'عرض الاشعه'
+                  : 'عرض التحاليل',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

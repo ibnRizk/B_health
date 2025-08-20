@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:health/feature/splash/presentation/views/splash_view.dart';
+import 'package:flutter/services.dart';
+import 'package:health/feature/home/presentation/views/home_view.dart';
+
+import 'core/helper_functions/on_generate_routes.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(
+    SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+    ),
+  );
   runApp(const BHealth());
 }
 
@@ -13,9 +22,11 @@ class BHealth extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        fontFamily: 'stv',
         scaffoldBackgroundColor: Colors.white,
       ),
-      home: SplashView(),
+      onGenerateRoute: onGenerateRoute,
+      initialRoute: HomeView.routeName,
     );
   }
 }

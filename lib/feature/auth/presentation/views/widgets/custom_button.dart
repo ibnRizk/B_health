@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+
+class CustomButton extends StatelessWidget {
+  const CustomButton({
+    super.key,
+    required this.text,
+    required this.color,
+    required this.textColor,
+  });
+  final String text;
+  final Color textColor;
+  final Color color;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      height: 50,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        border: Border.all(color: Color(0xff1CAED7)),
+        color: color,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Center(
+        child: Text(
+          text,
+          style: TextStyle(color: textColor, fontSize: 16),
+        ),
+      ),
+    );
+  }
+}
