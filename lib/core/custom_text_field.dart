@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:health/core/utils/font_stayles.dart';
 
 class CustomTextField extends StatelessWidget {
   final String hintText;
@@ -34,6 +35,7 @@ class CustomTextField extends StatelessWidget {
           decoration: InputDecoration(
             prefixIcon: image,
             hintText: hintText,
+            hintStyle: FontStyles.font14normal,
             alignLabelWithHint: true,
             hintTextDirection: TextDirection.rtl,
             border: InputBorder.none,

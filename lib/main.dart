@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:health/feature/home/presentation/views/home_view.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:health/core/helper_functions/on_generate_routes.dart';
 
-import 'core/helper_functions/on_generate_routes.dart';
+import 'package:health/feature/splash/presentation/views/splash_view.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,14 +20,20 @@ class BHealth extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        fontFamily: 'stv',
-        scaffoldBackgroundColor: Colors.white,
+    return ScreenUtilInit(
+      splitScreenMode: true,
+      minTextAdapt: true,
+      designSize: const Size(360, 800),
+      builder: (context, child) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          fontFamily: 'stv',
+          scaffoldBackgroundColor: Colors.white,
+        ),
+
+        onGenerateRoute: onGenerateRoute,
+        initialRoute: SplashView.routeName,
       ),
-      onGenerateRoute: onGenerateRoute,
-      initialRoute: HomeView.routeName,
     );
   }
 }

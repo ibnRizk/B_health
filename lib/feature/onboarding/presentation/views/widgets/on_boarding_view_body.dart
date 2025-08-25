@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:health/core/utils/app_assets.dart';
 
 import '../../../../auth/presentation/views/login_view.dart';
 import 'on_boarding_data.dart';
@@ -18,24 +19,24 @@ class _OnBoardingViewBodyState
   final PageController pageController = PageController();
   List<Map<String, String>> boardingData = [
     {
-      'image': 'assets/images/Group.svg',
-      'background': 'assets/images/Subtract (1).svg',
+      'image': AppAssets.onboarding1,
+      'background': AppAssets.onboardingShape,
       'title': 'احجز موعدك مع طبيبك وانت في مكانك',
       'subtitle':
           'احجز موعدك مع طبيبك وانت في مكانك بكل سهولة',
       'progress': '0.33',
     },
     {
-      'image': 'assets/images/Frame.svg',
-      'background': 'assets/images/Subtract (1).svg',
+      'image': AppAssets.onboarding2,
+      'background': AppAssets.onboardingShape,
       'title': 'راجع تقاريرك واشعاتك بكل سهولة',
       'subtitle':
           'حمل تقاريرك واشعاتك داخل التطبيق لنطلع عليها',
       'progress': '0.67',
     },
     {
-      'image': 'assets/images/Frame (1).svg',
-      'background': 'assets/images/Subtract (1).svg',
+      'image': AppAssets.onboarding3,
+      'background': AppAssets.onboardingShape,
       'title': 'خدمة طبية متميزة',
       'subtitle':
           'لدينا طاقم طبي متميز يقدم حلول طبية مدروسة',

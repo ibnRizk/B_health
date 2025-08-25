@@ -18,6 +18,7 @@ class LoginViewBodyHeader extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            SizedBox(height: 150),
             IconButton(
               onPressed: () {
                 Navigator.pushReplacementNamed(

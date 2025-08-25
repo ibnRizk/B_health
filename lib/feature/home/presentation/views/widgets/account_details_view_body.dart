@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_text_field.dart';
 import 'package:health/core/utils/app_colors.dart';
+import 'package:health/core/utils/font_stayles.dart';
 import 'package:health/feature/auth/presentation/views/widgets/custom_button.dart';
 import 'package:health/feature/home/presentation/views/widgets/custom_circle.dart';
 
@@ -69,7 +70,7 @@ class AccountDetailsViewBody extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Text('انثي'),
+              Text('انثي', style: FontStyles.font14normal),
               SizedBox(width: 6),
               CustomCircle(isSelected: false, size: 25),
               SizedBox(width: 21),

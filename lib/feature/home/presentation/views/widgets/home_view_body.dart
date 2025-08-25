@@ -19,6 +19,7 @@ class HomeViewBody extends StatelessWidget {
           child: ListView(
             children: [
               HomeViewBodyHeader(),
+              SizedBox(height: 25),
               BannerSlider(),
               SizedBox(height: 20),
               MedicalServices(),

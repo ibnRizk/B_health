@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:health/core/utils/app_colors.dart';
 import 'package:health/feature/auth/presentation/views/login_view.dart';
 import 'package:health/feature/onboarding/presentation/views/widgets/sircle_peogress_indecator.dart';
 
@@ -49,13 +50,13 @@ class OnBoardingData extends StatelessWidget {
     return Column(
       children: [
         SizedBox(height: 50),
-        SvgPicture.asset(image),
+        Image.asset(image),
         SizedBox(height: 16),
         Expanded(
           child: Stack(
             children: [
               Positioned.fill(
-                child: SvgPicture.asset(
+                child: Image.asset(
                   background,
                   fit: BoxFit.cover,
                   alignment: Alignment.center,
@@ -96,8 +97,9 @@ class OnBoardingData extends StatelessWidget {
                         child: Text(
                           'تخطي',
                           style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 20,
+                            color: Colors.white,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
@@ -111,13 +113,18 @@ class OnBoardingData extends StatelessWidget {
                               4.0,
                             ),
                             child: Container(
-                              width: 10,
-                              height: 10,
+                              width: 15.w,
+                              height: 5.h,
                               decoration: BoxDecoration(
-                                shape: BoxShape.circle,
+                                shape: BoxShape.rectangle,
+                                borderRadius:
+                                    BorderRadius.circular(
+                                      3.r,
+                                    ),
                                 color: currentIndex == index
-                                    ? Colors.black
-                                    : Colors.grey,
+                                    ? AppColors
+                                          .secondaryColor
+                                    : Colors.white,
                               ),
                             ),
                           ),

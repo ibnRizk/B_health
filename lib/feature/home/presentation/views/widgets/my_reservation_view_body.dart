@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:health/feature/home/presentation/views/widgets/custom_reservation_item.dart';
 
-import 'custom_medical_test_item.dart';
-
 class MyReservationViewBody extends StatefulWidget {
   const MyReservationViewBody({super.key});
 

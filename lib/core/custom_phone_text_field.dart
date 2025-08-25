@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:health/core/utils/app_assets.dart';
 
 enum LoginMethod { phone, fileNumber, nationalId }
@@ -60,11 +59,12 @@ class CustomphoneTextField extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SvgPicture.asset(
+            Image.asset(
               AppAssets.eg,
               width: 24,
               height: 16,
             ),
+
             const SizedBox(width: 4),
             const Text(
               "+20",

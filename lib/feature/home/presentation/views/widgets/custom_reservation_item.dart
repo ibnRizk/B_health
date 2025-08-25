@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/utils/app_assets.dart';
-import 'package:health/core/utils/app_colors.dart';
-
-import 'custom_ring_bottom.dart';
 
 class CustomReservationItem extends StatelessWidget {
   const CustomReservationItem({super.key});
@@ -46,8 +43,8 @@ class CustomReservationItem extends StatelessWidget {
                 SizedBox(width: 8),
                 Image.asset(
                   AppAssets.avatar,
-                  width: 50,
-                  height: 50,
+                  width: 41,
+                  height: 41,
                 ),
               ],
             ),

@@ -92,7 +92,7 @@ class DoctorCardItem extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 4),
-                CustomRingBottom(),
+                CustomRingBottom(onpressed: () {}),
               ],
             ),
           ),

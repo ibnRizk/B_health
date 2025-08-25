@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:health/core/utils/app_assets.dart';
 
 class CustomIconButton extends StatelessWidget {
@@ -7,13 +7,21 @@ class CustomIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 173,
-      width: 173,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
+    return SizedBox(
+      width: 178.w,
+      height: 178.h,
+      child: Stack(
+        children: [
+          Positioned(
+            bottom: 0.0,
+            left: 0.0,
+            child: Image.asset(
+              AppAssets.loginBottomShape,
+              width: 100.w,
+            ),
+          ),
+        ],
       ),
-      child: SvgPicture.asset(AppAssets.loginBottomShape),
     );
   }
 }

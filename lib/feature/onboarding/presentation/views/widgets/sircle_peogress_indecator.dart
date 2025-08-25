@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CircularProgressIndicatorWithButton
     extends StatelessWidget {
@@ -21,8 +22,8 @@ class CircularProgressIndicatorWithButton
             shape: BoxShape.circle,
             color: Colors.white,
           ),
-          width: 60,
-          height: 60,
+          width: 40.w,
+          height: 40.h,
           child: CircularProgressIndicator(
             value: progress,
             strokeWidth: 4,

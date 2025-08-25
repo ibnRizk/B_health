@@ -24,8 +24,8 @@ class BannerSlider extends StatelessWidget {
               builder: (BuildContext context) {
                 return Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 10,
+                    horizontal: 2,
+                    vertical: 1,
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(15),

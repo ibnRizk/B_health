@@ -38,8 +38,9 @@ class MedicalServices extends StatelessWidget {
             ),
           ],
         ),
+        SizedBox(height: 10),
         SizedBox(
-          height: 120,
+          height: 112,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: 6,

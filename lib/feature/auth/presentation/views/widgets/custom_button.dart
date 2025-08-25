@@ -6,25 +6,34 @@ class CustomButton extends StatelessWidget {
     required this.text,
     required this.color,
     required this.textColor,
+    this.onTap,
   });
   final String text;
+  final void Function()? onTap;
   final Color textColor;
   final Color color;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      height: 50,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        border: Border.all(color: Color(0xff1CAED7)),
-        color: color,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Center(
-        child: Text(
-          text,
-          style: TextStyle(color: textColor, fontSize: 16),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        height: 50,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          border: Border.all(color: Color(0xff1CAED7)),
+          color: color,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Center(
+          child: Text(
+            text,
+            style: TextStyle(
+              color: textColor,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
       ),
     );

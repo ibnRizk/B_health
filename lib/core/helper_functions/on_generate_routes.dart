@@ -3,11 +3,16 @@ import 'package:health/feature/auth/presentation/views/login_view.dart';
 import 'package:health/feature/auth/presentation/views/sign_up_view.dart';
 import 'package:health/feature/home/presentation/views/account_deatails_view.dart';
 import 'package:health/feature/home/presentation/views/alerm_view.dart';
+import 'package:health/feature/home/presentation/views/contact_us_view.dart';
 import 'package:health/feature/home/presentation/views/favourite_doctors_view.dart';
 import 'package:health/feature/home/presentation/views/home_view.dart';
+import 'package:health/feature/home/presentation/views/insurance_data_view.dart';
 import 'package:health/feature/home/presentation/views/medical_test_view.dart';
 import 'package:health/feature/home/presentation/views/my_reservation_view.dart';
+import 'package:health/feature/home/presentation/views/other_view.dart';
 import 'package:health/feature/home/presentation/views/prescriptions_view.dart';
+import 'package:health/feature/home/presentation/views/search_view.dart';
+import 'package:health/feature/home/presentation/views/widgets/about_community.dart';
 import 'package:health/feature/home/presentation/views/widgets/medical_services_doctor.dart';
 import 'package:health/feature/home/presentation/views/widgets/medical_specialties.dart';
 import 'package:health/feature/onboarding/presentation/views/onboarding_view.dart';
@@ -56,6 +61,10 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
       return MaterialPageRoute(
         builder: (context) => const MyReservationView(),
       );
+    case OtherView.routeName:
+      return MaterialPageRoute(
+        builder: (context) => const OtherView(),
+      );
     case PrescriptionsView.routeName:
       return MaterialPageRoute(
         builder: (context) => const PrescriptionsView(),
@@ -67,6 +76,22 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
     case MedicalTestView.routeName:
       return MaterialPageRoute(
         builder: (context) => const MedicalTestView(),
+      );
+    case ContactUsView.routeName:
+      return MaterialPageRoute(
+        builder: (context) => const ContactUsView(),
+      );
+    case AboutCommunity.routeName:
+      return MaterialPageRoute(
+        builder: (context) => const AboutCommunity(),
+      );
+    case InsuranceDataView.routeName:
+      return MaterialPageRoute(
+        builder: (context) => const InsuranceDataView(),
+      );
+    case SearchView.routeName:
+      return MaterialPageRoute(
+        builder: (context) => const SearchView(),
       );
     default:
       return MaterialPageRoute(
