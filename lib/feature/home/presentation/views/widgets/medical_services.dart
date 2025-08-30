@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:health/core/utils/app_colors.dart';
+import 'package:health/core/utils/font_stayles.dart';
 import 'package:health/feature/home/presentation/views/widgets/medical_specialties.dart';
 import 'package:health/feature/home/presentation/views/widgets/medicla_item.dart';
 
@@ -22,28 +24,23 @@ class MedicalServices extends StatelessWidget {
               },
               child: Text(
                 'عرض الكل',
-                style: TextStyle(
-                  fontSize: 14,
+                style: FontStyles.font14normal.copyWith(
                   color: AppColors.primaryColor,
-                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
             Text(
               'التخصصات الطبية',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
+              style: FontStyles.font16normal,
             ),
           ],
         ),
-        SizedBox(height: 10),
+        SizedBox(height: 10.h),
         SizedBox(
           height: 112,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: 6,
+            itemCount: 8,
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.symmetric(

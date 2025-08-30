@@ -1,3 +1,116 @@
+// import 'package:flutter/material.dart';
+// import 'package:health/core/utils/app_assets.dart';
+// import '../../../../auth/presentation/views/login_view.dart';
+// import 'on_boarding_data.dart';
+
+// class OnBoardingViewBody extends StatefulWidget {
+//   const OnBoardingViewBody({super.key});
+
+//   @override
+//   State<OnBoardingViewBody> createState() =>
+//       _OnBoardingViewBodyState();
+// }
+
+// class _OnBoardingViewBodyState
+//     extends State<OnBoardingViewBody> {
+//   int currentIndex = 0;
+
+//   final List<Map<String, String>> boardingData = [
+//     {
+//       'image': AppAssets.onboarding1,
+//       'title': 'احجز موعدك مع طبيبك وانت في مكانك',
+//       'subtitle':
+//           'احجز موعدك مع طبيبك وانت في مكانك بكل سهولة',
+//     },
+//     {
+//       'image': AppAssets.onboarding2,
+//       'title': 'راجع تقاريرك واشعاتك بكل سهولة',
+//       'subtitle':
+//           'حمل تقاريرك واشعاتك داخل التطبيق لنطلع عليها',
+//     },
+//     {
+//       'image': AppAssets.onboarding3,
+//       'title': 'خدمة طبية متميزة',
+//       'subtitle':
+//           'لدينا طاقم طبي متميز يقدم حلول طبية مدروسة',
+//     },
+//   ];
+
+//   void _next() {
+//     if (currentIndex < boardingData.length - 1) {
+//       setState(() {
+//         currentIndex++;
+//       });
+//     } else {
+//       Navigator.pushReplacementNamed(
+//         context,
+//         LoginView.routeName,
+//       );
+//     }
+//   }
+
+//   void _back() {
+//     if (currentIndex > 0) {
+//       setState(() {
+//         currentIndex--;
+//       });
+//     }
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         backgroundColor: Colors.transparent,
+//         leading: IconButton(
+//           onPressed: _back,
+//           icon: const Icon(
+//             Icons.arrow_back_ios_new_outlined,
+//             color: Colors.black,
+//           ),
+//         ),
+//       ),
+//       body: Column(
+//         children: [
+//           Expanded(
+//             child: Center(
+//               child: AnimatedSwitcher(
+//                 duration: const Duration(milliseconds: 500),
+//                 transitionBuilder: (child, animation) {
+//                   return FadeTransition(
+//                     opacity: animation,
+//                     child: SlideTransition(
+//                       position: Tween<Offset>(
+//                         begin: const Offset(1, 0),
+//                         end: Offset.zero,
+//                       ).animate(animation),
+//                       child: child,
+//                     ),
+//                   );
+//                 },
+//                 child: OnBoardingData(
+//                   key: ValueKey<int>(currentIndex),
+//                   image:
+//                       boardingData[currentIndex]['image']!,
+//                   title:
+//                       boardingData[currentIndex]['title']!,
+//                   subtitle:
+//                       boardingData[currentIndex]['subtitle']!,
+//                   currentIndex: currentIndex,
+//                   progress:
+//                       (currentIndex + 1) /
+//                       boardingData.length,
+//                   onTap: _next,
+//                 ),
+//               ),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
+
 import 'package:flutter/material.dart';
 import 'package:health/core/utils/app_assets.dart';
 
@@ -14,13 +127,12 @@ class OnBoardingViewBody extends StatefulWidget {
 
 class _OnBoardingViewBodyState
     extends State<OnBoardingViewBody> {
-  PageController controller = PageController();
   double progress = 0;
   final PageController pageController = PageController();
   List<Map<String, String>> boardingData = [
     {
       'image': AppAssets.onboarding1,
-      'background': AppAssets.onboardingShape,
+
       'title': 'احجز موعدك مع طبيبك وانت في مكانك',
       'subtitle':
           'احجز موعدك مع طبيبك وانت في مكانك بكل سهولة',
@@ -28,7 +140,7 @@ class _OnBoardingViewBodyState
     },
     {
       'image': AppAssets.onboarding2,
-      'background': AppAssets.onboardingShape,
+
       'title': 'راجع تقاريرك واشعاتك بكل سهولة',
       'subtitle':
           'حمل تقاريرك واشعاتك داخل التطبيق لنطلع عليها',
@@ -36,7 +148,7 @@ class _OnBoardingViewBodyState
     },
     {
       'image': AppAssets.onboarding3,
-      'background': AppAssets.onboardingShape,
+
       'title': 'خدمة طبية متميزة',
       'subtitle':
           'لدينا طاقم طبي متميز يقدم حلول طبية مدروسة',
@@ -47,10 +159,10 @@ class _OnBoardingViewBodyState
   @override
   void initState() {
     super.initState();
-    controller.addListener(() {
+    pageController.addListener(() {
       setState(() {
         progress =
-            (controller.page ?? 0) /
+            (pageController.page ?? 0) /
             (boardingData.length - 1);
       });
     });
@@ -73,6 +185,7 @@ class _OnBoardingViewBodyState
         children: [
           Expanded(
             child: PageView.builder(
+              scrollBehavior: ScrollBehavior(),
               itemCount: boardingData.length,
               controller: pageController,
               onPageChanged: (value) {
@@ -83,8 +196,7 @@ class _OnBoardingViewBodyState
               itemBuilder: (context, index) =>
                   OnBoardingData(
                     image: boardingData[index]['image']!,
-                    background:
-                        boardingData[index]['background']!,
+
                     title: boardingData[index]['title']!,
                     subtitle:
                         boardingData[index]['subtitle']!,

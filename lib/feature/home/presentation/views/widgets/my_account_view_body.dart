@@ -1,19 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:health/core/utils/app_assets.dart';
 import 'package:health/feature/home/presentation/views/account_deatails_view.dart';
 import 'package:health/feature/home/presentation/views/favourite_doctors_view.dart';
 import 'package:health/feature/home/presentation/views/medical_test_view.dart';
 import 'package:health/feature/home/presentation/views/my_reservation_view.dart';
 import 'package:health/feature/home/presentation/views/prescriptions_view.dart';
-
 import 'account_item.dart';
 
 class MyAccountViewBody extends StatelessWidget {
   const MyAccountViewBody({super.key});
-  static const List<String> items = [
-    "one",
-    "two",
-    "three",
-    "four",
+  static const List<Map<String, dynamic>> accountItems = [
+    {
+      "title": "الأطباء المفضلين",
+      "image": AppAssets.faveDoctorIcon,
+      "route": FavouriteDoctorsView.routeName,
+    },
+    {
+      "title": "حجوزاتي",
+      "image": AppAssets.myReservationIcon,
+      "route": MyReservationView.routeName,
+    },
+    {
+      "title": "روشتاتي",
+      "image": 'assets/icons/fezita_icon.png',
+      "route": PrescriptionsView.routeName,
+    },
+    {
+      "title": "فحوصات طبية",
+      "image": 'assets/icons/medical_test_image.png',
+      "route": MedicalTestView.routeName,
+    },
   ];
   @override
   Widget build(BuildContext context) {
@@ -68,13 +85,20 @@ class MyAccountViewBody extends StatelessWidget {
                           0.1,
                         ),
                         blurRadius: 6,
-                        offset: Offset(0, 3), // مكان الظل
+                        offset: Offset(0, 3),
                       ),
                     ],
                     shape: BoxShape.circle,
-                    color: Colors.grey,
+                    color: Colors.white,
                   ),
-                  child: Icon(Icons.person, size: 40),
+                  child: Center(
+                    child: Image.asset(
+                      AppAssets.avatar,
+
+                      height: 40.h,
+                      width: 40.w,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -88,10 +112,11 @@ class MyAccountViewBody extends StatelessWidget {
                     mainAxisSpacing: 16,
                     crossAxisSpacing: 13,
                   ),
+
               itemBuilder: (context, index) => AccountItem(
-                image:
-                    'assets/icons/my_reservation_icon.png',
-                title: 'حجوزاتي',
+                image: accountItems[index]['image'],
+                title: accountItems[index]['title'],
+
                 onTap: () {
                   if (index == 0) {
                     Navigator.pushReplacementNamed(
@@ -116,7 +141,7 @@ class MyAccountViewBody extends StatelessWidget {
                   }
                 },
               ),
-              itemCount: 4,
+              itemCount: accountItems.length,
             ),
           ),
         ],

@@ -4,6 +4,7 @@ import 'package:health/feature/auth/presentation/views/sign_up_view.dart';
 import 'package:health/feature/home/presentation/views/account_deatails_view.dart';
 import 'package:health/feature/home/presentation/views/alerm_view.dart';
 import 'package:health/feature/home/presentation/views/contact_us_view.dart';
+import 'package:health/feature/home/presentation/views/doctor_book_veiw.dart';
 import 'package:health/feature/home/presentation/views/favourite_doctors_view.dart';
 import 'package:health/feature/home/presentation/views/home_view.dart';
 import 'package:health/feature/home/presentation/views/insurance_data_view.dart';
@@ -40,6 +41,10 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
     case LoginView.routeName:
       return MaterialPageRoute(
         builder: (context) => const LoginView(),
+      );
+    case DoctorBookVeiw.routeName:
+      return MaterialPageRoute(
+        builder: (context) => const DoctorBookVeiw(),
       );
     case MedicalServicesDoctor.routeName:
       return MaterialPageRoute(

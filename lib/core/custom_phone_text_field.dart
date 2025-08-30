@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:health/core/helper_functions/shadow.dart';
 import 'package:health/core/utils/app_assets.dart';
 
 enum LoginMethod { phone, fileNumber, nationalId }
@@ -16,16 +17,22 @@ class CustomphoneTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: TextField(
-        textAlign: TextAlign.right,
-        controller: controller,
-        keyboardType: _getKeyboardType(),
-        decoration: InputDecoration(
-          hintText: _getHintText(),
-          prefixIcon: _getPrefixWidget(),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: AppFunctions.generalBoxShadow,
+        ),
+        child: TextField(
+          textAlign: TextAlign.right,
+          controller: controller,
+          keyboardType: _getKeyboardType(),
+          decoration: InputDecoration(
+            hintText: _getHintText(),
+            prefixIcon: _getPrefixWidget(),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
         ),
       ),

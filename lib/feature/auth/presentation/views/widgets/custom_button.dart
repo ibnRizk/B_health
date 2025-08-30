@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:health/core/helper_functions/shadow.dart';
+import 'package:health/core/utils/font_stayles.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
@@ -24,14 +26,13 @@ class CustomButton extends StatelessWidget {
           border: Border.all(color: Color(0xff1CAED7)),
           color: color,
           borderRadius: BorderRadius.circular(12),
+          boxShadow: AppFunctions.generalBoxShadow2,
         ),
         child: Center(
           child: Text(
             text,
-            style: TextStyle(
+            style: FontStyles.font16bold.copyWith(
               color: textColor,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
             ),
           ),
         ),

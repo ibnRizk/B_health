@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:health/core/helper_functions/shadow.dart';
 import 'package:health/core/utils/font_stayles.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -23,13 +24,7 @@ class CustomTextField extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 6,
-              offset: Offset(0, 3), // مكان الظل
-            ),
-          ],
+          boxShadow: AppFunctions.generalBoxShadow,
         ),
         child: TextField(
           decoration: InputDecoration(

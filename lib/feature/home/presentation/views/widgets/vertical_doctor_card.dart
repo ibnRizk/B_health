@@ -55,14 +55,14 @@ class VerticalDoctorCard extends StatelessWidget {
             ),
           ),
           const Text(
-            'استشاري جراحات الأطفال بجامعة القاهرة',
+            'استشاري جراحات الأطفال ',
             style: TextStyle(
               fontSize: 12,
               color: Colors.black,
             ),
           ),
           SizedBox(height: 10),
-          CustomRingBottom(),
+          CustomRingBottom(onpressed: () {}),
         ],
       ),
     );

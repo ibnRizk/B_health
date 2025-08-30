@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:health/core/helper_functions/shadow.dart';
+import 'package:health/core/utils/app_assets.dart';
+import 'package:health/core/utils/app_colors.dart';
 import 'package:health/core/utils/font_stayles.dart';
 import 'package:health/feature/auth/presentation/views/sign_up_view.dart';
 import 'package:health/feature/auth/presentation/views/widgets/custom_button.dart';
@@ -29,7 +32,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 LoginViewBodyHeader(title: 'تسجيل الدخول'),
-                SizedBox(height: 50),
+                SizedBox(height: 86.h),
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
@@ -39,14 +42,23 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     style: FontStyles.font14bold,
                   ),
                 ),
-                Row(
-                  mainAxisAlignment:
-                      MainAxisAlignment.center,
-                  children: [
-                    buildMethodButton('رقم الهاتف', 0),
-                    buildMethodButton('رقم الملف', 1),
-                    buildMethodButton('الهوية الوطنية', 2),
-                  ],
+                SizedBox(height: 16.h),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                  ),
+                  child: Row(
+                    mainAxisAlignment:
+                        MainAxisAlignment.center,
+                    children: [
+                      buildMethodButton(
+                        'الهوية الوطنية',
+                        2,
+                      ),
+                      buildMethodButton('رقم الملف', 1),
+                      buildMethodButton('رقم الهاتف', 0),
+                    ],
+                  ),
                 ),
                 SizedBox(height: 39.h),
 
@@ -55,7 +67,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
 
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
+                      horizontal: 16,
                     ),
                     child: Text(
                       selectedMethod == 0
@@ -77,6 +89,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                       : LoginMethod.nationalId,
                   controller: TextEditingController(),
                 ),
+
                 SizedBox(height: 60.h),
                 Row(
                   children: [
@@ -169,6 +182,15 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     ),
                   ],
                 ),
+                Row(
+                  children: [
+                    Image.asset(
+                      AppAssets.loginBottomShape,
+                      width: 113.w,
+                      height: 100.h,
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -182,28 +204,64 @@ class _LoginViewBodyState extends State<LoginViewBody> {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            backgroundColor: isSelected
-                ? Colors.blue
-                : Colors.grey[300],
-            foregroundColor: isSelected
-                ? Colors.white
-                : Colors.black,
-          ),
-          onPressed: () {
+        child: GestureDetector(
+          onTap: () {
             setState(() {
               selectedMethod = index;
             });
           },
-          child: Text(
-            title,
-            style: FontStyles.font16normal,
+          child: Container(
+            width: 120.w,
+            height: 50.h,
+            decoration: BoxDecoration(
+              boxShadow: AppFunctions.generalBoxShadow2,
+
+              color: isSelected
+                  ? AppColors.primaryColor
+                  : Colors.white,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Center(
+              child: Text(
+                title,
+                style: FontStyles.font16normal.copyWith(
+                  color: isSelected
+                      ? Colors.white
+                      : Colors.black,
+                ),
+              ),
+            ),
           ),
         ),
+
+        // ElevatedButton(
+
+        //   style: ElevatedButton.styleFrom(
+        //     shape: RoundedRectangleBorder(
+        //       borderRadius: BorderRadius.circular(8),
+
+        //     ),
+        //     backgroundColor: isSelected
+        //         ? Colors.blue
+        //         : Colors.white,
+        //     foregroundColor: isSelected
+        //         ? Colors.white
+        //         : Colors.black,
+        //   ),
+        //   onPressed: () {
+        //     setState(() {
+        //       selectedMethod = index;
+        //     });
+        //   },
+        //   child: Text(
+        //     title,
+        //     style: FontStyles.font16normal.copyWith(
+        //       color: isSelected
+        //           ? Colors.white
+        //           : Colors.black,
+        //     ),
+        //   ),
+        // ),
       ),
     );
   }

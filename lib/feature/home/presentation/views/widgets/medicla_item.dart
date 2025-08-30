@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:health/core/helper_functions/shadow.dart';
+import 'package:health/core/utils/font_stayles.dart';
 import 'package:health/feature/home/presentation/views/widgets/medical_services_doctor.dart';
 
 class MediclaItem extends StatelessWidget {
@@ -9,9 +12,10 @@ class MediclaItem extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Material(
-          elevation: 8,
-          borderRadius: BorderRadius.circular(16),
+        Container(
+          decoration: BoxDecoration(
+            boxShadow: AppFunctions.generalBoxShadow2,
+          ),
           child: GestureDetector(
             onTap: () {
               Navigator.pushReplacementNamed(
@@ -20,24 +24,26 @@ class MediclaItem extends StatelessWidget {
               );
             },
             child: Container(
-              width: 82,
-              height: 82,
+              width: 82.w,
+              height: 82.h,
               decoration: BoxDecoration(
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0x0A000000),
+                    blurRadius: 4,
+                    offset: Offset(0, 4),
+                    spreadRadius: 0,
+                  ),
+                ],
               ),
-              child: Image.asset('assets/icons/cat2.png'),
+              child: Image.asset('assets/icons/cat1.png'),
             ),
           ),
         ),
         SizedBox(height: 4),
-        Text(
-          'طب الاسنان',
-          style: TextStyle(
-            fontSize: 16,
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        Text('طب الاسنان', style: FontStyles.font16bold),
       ],
     );
   }

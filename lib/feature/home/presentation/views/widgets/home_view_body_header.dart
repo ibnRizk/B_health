@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:health/core/utils/app_assets.dart';
 import 'package:health/core/utils/font_stayles.dart';
 import 'package:health/feature/home/presentation/views/alerm_view.dart';
 import 'package:health/feature/home/presentation/views/search_view.dart';
@@ -9,7 +11,7 @@ class HomeViewBodyHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50,
+      height: 50.h,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -20,7 +22,7 @@ class HomeViewBodyHeader extends StatelessWidget {
                 AlermView.routeName,
               );
             },
-            icon: Icon(Icons.alarm_add_outlined),
+            icon: Image.asset(AppAssets.notificationIcon),
           ),
           IconButton(
             onPressed: () {
@@ -29,7 +31,11 @@ class HomeViewBodyHeader extends StatelessWidget {
                 SearchView.routeName,
               );
             },
-            icon: Icon(Icons.search_outlined),
+            icon: Image.asset(
+              AppAssets.searchIcon,
+              width: 25.w,
+              height: 35.h,
+            ),
           ),
           Spacer(),
           Expanded(
@@ -48,13 +54,20 @@ class HomeViewBodyHeader extends StatelessWidget {
           ),
           Container(
             margin: EdgeInsets.zero,
-            width: 50,
-            height: 50,
+            width: 50.w,
+            height: 50.h,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.grey,
+              color: Colors.white,
             ),
-            child: Icon(Icons.person, size: 40),
+            child: Center(
+              child: Image.asset(
+                AppAssets.avatar,
+
+                height: 40.h,
+                width: 40.w,
+              ),
+            ),
           ),
         ],
       ),

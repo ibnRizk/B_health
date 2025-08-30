@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:health/core/utils/app_assets.dart';
 
 class BannerSlider extends StatelessWidget {
@@ -12,7 +13,7 @@ class BannerSlider extends StatelessWidget {
         autoPlay: true,
         viewportFraction: 1.0,
         aspectRatio: 2 / 1,
-        height: 190,
+        height: 190.h,
       ),
       items:
           [

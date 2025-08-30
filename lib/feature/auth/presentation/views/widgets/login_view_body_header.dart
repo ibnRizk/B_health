@@ -16,7 +16,6 @@ class LoginViewBodyHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(height: 150),
             IconButton(

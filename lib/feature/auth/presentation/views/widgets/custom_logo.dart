@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:health/core/utils/app_assets.dart';
 
 class CustomLogo extends StatelessWidget {
   const CustomLogo({super.key});
@@ -9,7 +8,7 @@ class CustomLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * .5,
-      height: MediaQuery.sizeOf(context).width * .5,
+      height: MediaQuery.sizeOf(context).width * .39,
 
       child: Stack(
         children: [
@@ -17,7 +16,7 @@ class CustomLogo extends StatelessWidget {
             top: -20,
             right: -20,
             child: Image.asset(
-              AppAssets.loginTopShape,
+              'assets/icons/logo_app.png',
               width: 150.w,
             ),
           ),
