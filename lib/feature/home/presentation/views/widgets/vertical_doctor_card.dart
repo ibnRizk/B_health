@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/utils/app_colors.dart';
+import 'package:health/feature/home/presentation/views/doctor_book_veiw.dart';
 
 import 'custom_ring_bottom.dart';
 
@@ -62,7 +63,14 @@ class VerticalDoctorCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: 10),
-          CustomRingBottom(onpressed: () {}),
+          CustomRingBottom(
+            onpressed: () {
+              Navigator.pushReplacementNamed(
+                context,
+                DoctorBookVeiw.routeName,
+              );
+            },
+          ),
         ],
       ),
     );

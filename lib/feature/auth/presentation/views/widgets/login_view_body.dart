@@ -124,10 +124,11 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     SizedBox(width: 12),
                   ],
                 ),
-                SizedBox(height: 18.h),
+                SizedBox(height: 24.h),
 
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                  mainAxisAlignment:
+                      MainAxisAlignment.center,
                   children: [
                     InkWell(
                       onTap: () {
@@ -154,7 +155,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                     SizedBox(width: 16),
                   ],
                 ),
-                SizedBox(height: 72.h),
+                SizedBox(height: 68.h),
                 Column(
                   children: [
                     Text(

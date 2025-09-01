@@ -12,6 +12,7 @@ void main() {
       statusBarColor: Colors.transparent,
     ),
   );
+
   runApp(const BHealth());
 }
 

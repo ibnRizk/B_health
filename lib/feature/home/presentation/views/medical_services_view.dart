@@ -13,18 +13,6 @@ class MedicalServicesView extends StatelessWidget {
       appBar: CustomAppBar(
         title: const Text('الخدمات الطبية'),
         centerTitle: true,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pushReplacementNamed(
-              context,
-              HomeView.routeName,
-            );
-          },
-          icon: const Icon(
-            Icons.arrow_back_ios_new_outlined,
-            color: Colors.black,
-          ),
-        ),
       ),
       body: MedicalServicesViewBody(),
     );

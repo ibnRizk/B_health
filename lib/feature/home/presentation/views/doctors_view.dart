@@ -14,18 +14,6 @@ class DoctorsView extends StatelessWidget {
         backgroundColor: Colors.white,
         title: const Text('الاطباء'),
         centerTitle: true,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pushReplacementNamed(
-              context,
-              HomeView.routeName,
-            );
-          },
-          icon: const Icon(
-            Icons.arrow_back_ios_new_outlined,
-            color: Colors.black,
-          ),
-        ),
       ),
       body: DoctorsViewBody(),
     );

@@ -14,18 +14,6 @@ class MyAccountView extends StatelessWidget {
         backgroundColor: Colors.white,
         title: const Text('حسابي'),
         centerTitle: true,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pushReplacementNamed(
-              context,
-              HomeView.routeName,
-            );
-          },
-          icon: const Icon(
-            Icons.arrow_back_ios_new_outlined,
-            color: Colors.black,
-          ),
-        ),
       ),
       body: MyAccountViewBody(),
     );

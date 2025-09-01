@@ -20,7 +20,7 @@ class InsuranceDataView extends StatelessWidget {
           onPressed: () {
             Navigator.pushReplacementNamed(
               context,
-              HomeView.routeName,
+              OtherView.routeName,
             );
           },
           icon: const Icon(
