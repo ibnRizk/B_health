@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:health/core/utils/app_assets.dart';
-import 'package:health/feature/home/presentation/views/account_deatails_view.dart';
-import 'package:health/feature/home/presentation/views/favourite_doctors_view.dart';
-import 'package:health/feature/home/presentation/views/medical_test_view.dart';
-import 'package:health/feature/home/presentation/views/my_reservation_view.dart';
-import 'package:health/feature/home/presentation/views/prescriptions_view.dart';
+import 'package:health/feature/account/presentation/views/account_deatails_view.dart';
+import 'package:health/feature/account/presentation/views/favourite_doctors_view.dart';
+import 'package:health/feature/account/presentation/views/medical_test_view.dart';
+import 'package:health/feature/account/presentation/views/my_reservation_view.dart';
+import 'package:health/feature/account/presentation/views/prescriptions_view.dart';
 import 'account_item.dart';
 
 class MyAccountViewBody extends StatelessWidget {

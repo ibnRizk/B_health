@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:health/core/helper_functions/shadow.dart';
 import 'package:health/core/utils/font_stayles.dart';
-import 'package:health/feature/home/presentation/views/widgets/medical_services_doctor.dart';
+import 'package:health/feature/doctors/presentation/views/widgets/medical_services_doctor.dart';
 
 class MediclaItem extends StatelessWidget {
   const MediclaItem({super.key});

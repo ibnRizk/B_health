@@ -3,7 +3,7 @@ import 'package:health/core/custom_text_field.dart';
 import 'package:health/core/utils/app_colors.dart';
 import 'package:health/core/utils/font_stayles.dart';
 import 'package:health/feature/auth/presentation/views/widgets/custom_button.dart';
-import 'package:health/feature/home/presentation/views/widgets/custom_circle.dart';
+import 'package:health/core/shared/custom_circle.dart';
 
 class AccountDetailsViewBody extends StatelessWidget {
   const AccountDetailsViewBody({super.key});

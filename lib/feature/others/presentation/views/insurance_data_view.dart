@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
 import 'package:health/core/custom_text_field.dart';
 import 'package:health/core/utils/app_assets.dart';
-import 'package:health/feature/home/presentation/views/home_view.dart';
-import 'package:health/feature/home/presentation/views/other_view.dart';
-import 'package:health/feature/home/presentation/views/widgets/custom_ring_bottom.dart';
+import 'package:health/feature/others/presentation/views/other_view.dart';
+import 'package:health/core/shared/custom_ring_bottom.dart';
 
 class InsuranceDataView extends StatelessWidget {
   const InsuranceDataView({super.key});

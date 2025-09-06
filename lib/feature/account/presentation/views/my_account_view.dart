@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
-import 'package:health/feature/home/presentation/views/home_view.dart';
-import 'package:health/feature/home/presentation/views/widgets/my_account_view_body.dart';
+import 'package:health/feature/account/presentation/views/widgets/my_account_view_body.dart';
 
 class MyAccountView extends StatelessWidget {
   const MyAccountView({super.key});

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
 
-import 'home_view.dart';
 import 'widgets/doctors_view_body.dart';
 
 class DoctorsView extends StatelessWidget {

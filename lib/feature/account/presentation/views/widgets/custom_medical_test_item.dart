@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:health/core/utils/app_assets.dart';
 import 'package:health/core/utils/app_colors.dart';
 
-import 'custom_ring_bottom.dart';
+import '../../../../../core/shared/custom_ring_bottom.dart';
 
 class CustomMedicalTestItem extends StatelessWidget {
   const CustomMedicalTestItem({

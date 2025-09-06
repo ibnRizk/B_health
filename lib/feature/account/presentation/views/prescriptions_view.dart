@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
-import 'package:health/feature/home/presentation/views/widgets/account_details_view_body.dart';
+import 'package:health/feature/account/presentation/views/widgets/prescriptions_view_body.dart';
 
-import 'home_view.dart';
+import '../../../home/presentation/views/home_view.dart';
 
-class AccountDeatails extends StatelessWidget {
-  const AccountDeatails({super.key});
-  static const String routeName = '/account-deatails';
+class PrescriptionsView extends StatelessWidget {
+  const PrescriptionsView({super.key});
+  static const String routeName = '/prescriptions';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: const Text('تعديل الحساب الشخصي'),
+        title: const Text('روشتات'),
+        centerTitle: true,
         leading: IconButton(
           onPressed: () {
             Navigator.pushReplacementNamed(
@@ -25,7 +26,7 @@ class AccountDeatails extends StatelessWidget {
           ),
         ),
       ),
-      body: AccountDetailsViewBody(),
+      body: PrescriptionsViewBody(),
     );
   }
 }

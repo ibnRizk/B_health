@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
-import 'package:health/feature/home/presentation/views/widgets/medical_test_view_body.dart';
+import 'package:health/feature/account/presentation/views/widgets/account_details_view_body.dart';
 
-import 'home_view.dart';
+import '../../../home/presentation/views/home_view.dart';
 
-class MedicalTestView extends StatelessWidget {
-  const MedicalTestView({super.key});
-  static const String routeName = '/MedicalTestView';
+class AccountDeatails extends StatelessWidget {
+  const AccountDeatails({super.key});
+  static const String routeName = '/account-deatails';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: const Text('فحوصات طبية'),
-        centerTitle: true,
+        title: const Text('تعديل الحساب الشخصي'),
         leading: IconButton(
           onPressed: () {
             Navigator.pushReplacementNamed(
@@ -26,7 +25,7 @@ class MedicalTestView extends StatelessWidget {
           ),
         ),
       ),
-      body: MedicalTestViewBody(),
+      body: AccountDetailsViewBody(),
     );
   }
 }

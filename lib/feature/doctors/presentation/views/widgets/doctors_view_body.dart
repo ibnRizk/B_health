@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:health/core/helper_functions/shadow.dart';
 import 'package:health/core/utils/app_colors.dart';
 import 'package:health/core/utils/font_stayles.dart';
-import 'package:health/feature/home/presentation/views/widgets/doctor_card_item.dart';
+import 'package:health/core/shared/doctor_card_item.dart';
 
 class DoctorsViewBody extends StatefulWidget {
   const DoctorsViewBody({super.key});

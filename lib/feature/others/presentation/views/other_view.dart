@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
-import 'package:health/feature/home/presentation/views/widgets/other_view_body.dart';
+import 'package:health/feature/others/presentation/views/widgets/other_view_body.dart';
 
-import 'home_view.dart';
+import '../../../home/presentation/views/home_view.dart';
 
 class OtherView extends StatelessWidget {
   const OtherView({super.key});

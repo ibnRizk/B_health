@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
-import 'package:health/feature/home/presentation/views/home_view.dart';
-import 'package:health/feature/home/presentation/views/widgets/doctor_book_view_body.dart';
+import 'package:health/feature/account/presentation/views/widgets/my_reservation_view_body.dart';
 
-class DoctorBookVeiw extends StatelessWidget {
-  const DoctorBookVeiw({super.key});
-  static const String routeName = 'doctor_book_veiw';
+import '../../../home/presentation/views/home_view.dart';
+
+class MyReservationView extends StatelessWidget {
+  const MyReservationView({super.key});
+  static const String routeName = '/my_reservation_view';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: const Text('محمد احمد ابو الوفي'),
+        title: const Text('حجوزاتي'),
         centerTitle: true,
         leading: IconButton(
           onPressed: () {
@@ -25,7 +26,7 @@ class DoctorBookVeiw extends StatelessWidget {
           ),
         ),
       ),
-      body: DoctorBookViewBody(),
+      body: MyReservationViewBody(),
     );
   }
 }

@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:health/core/helper_functions/shadow.dart';
-import 'package:health/core/utils/app_assets.dart';
 import 'package:health/core/utils/app_colors.dart';
 import 'package:health/core/utils/font_stayles.dart';
-import 'package:health/feature/home/presentation/views/widgets/custom_ring_bottom.dart';
+import 'package:health/core/shared/custom_ring_bottom.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class DoctorBookViewBody extends StatefulWidget {

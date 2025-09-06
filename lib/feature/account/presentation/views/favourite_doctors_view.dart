@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
-import 'package:health/feature/home/presentation/views/widgets/my_reservation_view_body.dart';
+import 'package:health/feature/home/presentation/views/home_view.dart';
+import 'package:health/feature/account/presentation/views/widgets/favourite_doctors_view_body.dart';
 
-import 'home_view.dart';
-
-class MyReservationView extends StatelessWidget {
-  const MyReservationView({super.key});
-  static const String routeName = '/my_reservation_view';
+class FavouriteDoctorsView extends StatelessWidget {
+  const FavouriteDoctorsView({super.key});
+  static const String routeName = '/favourite-doctors';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: const Text('حجوزاتي'),
-        centerTitle: true,
+        title: const Text('الاطباء المفضلة'),
         leading: IconButton(
           onPressed: () {
             Navigator.pushReplacementNamed(
@@ -26,7 +24,7 @@ class MyReservationView extends StatelessWidget {
           ),
         ),
       ),
-      body: MyReservationViewBody(),
+      body: FavouriteDoctorsViewBody(),
     );
   }
 }

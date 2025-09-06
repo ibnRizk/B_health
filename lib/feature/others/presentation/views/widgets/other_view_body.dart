@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/utils/app_assets.dart';
-import 'package:health/feature/home/presentation/views/contact_us_view.dart';
-import 'package:health/feature/home/presentation/views/insurance_data_view.dart';
-import 'package:health/feature/home/presentation/views/widgets/about_community.dart';
+import 'package:health/feature/others/presentation/views/contact_us_view.dart';
+import 'package:health/feature/others/presentation/views/insurance_data_view.dart';
+import 'package:health/feature/others/presentation/views/widgets/about_community.dart';
 
 import 'other_view_body_item.dart';
 

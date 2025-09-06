@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/utils/app_colors.dart';
-import 'package:health/feature/home/presentation/views/doctor_book_veiw.dart';
+import 'package:health/feature/doctors/presentation/views/doctor_book_veiw.dart';
 
-import 'custom_ring_bottom.dart';
+import '../../../../../core/shared/custom_ring_bottom.dart';
 
 class VerticalDoctorCard extends StatelessWidget {
   const VerticalDoctorCard({super.key});

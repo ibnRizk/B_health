@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:health/feature/home/presentation/views/doctor_book_veiw.dart';
+import 'package:health/feature/doctors/presentation/views/doctor_book_veiw.dart';
 
-import 'package:health/feature/home/presentation/views/widgets/custom_ring_bottom.dart';
+import 'package:health/core/shared/custom_ring_bottom.dart';
 
 class DoctorCardItem extends StatelessWidget {
   const DoctorCardItem({super.key});

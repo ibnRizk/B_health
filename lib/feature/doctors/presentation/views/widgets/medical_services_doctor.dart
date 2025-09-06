@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:health/feature/home/presentation/views/widgets/doctor_card_item.dart';
+import 'package:health/core/shared/doctor_card_item.dart';
 import 'package:health/feature/home/presentation/views/widgets/medical_specialties.dart';
 
 class MedicalServicesDoctor extends StatelessWidget {

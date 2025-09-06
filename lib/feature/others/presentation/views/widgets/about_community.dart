@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
-import 'package:health/feature/home/presentation/views/other_view.dart';
+import 'package:health/feature/others/presentation/views/other_view.dart';
 
 class AboutCommunity extends StatelessWidget {
   const AboutCommunity({super.key});

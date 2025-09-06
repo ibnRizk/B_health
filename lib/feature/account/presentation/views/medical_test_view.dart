@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:health/core/custom_app_bar.dart';
-import 'package:health/feature/home/presentation/views/home_view.dart';
-import 'package:health/feature/home/presentation/views/widgets/favourite_doctors_view_body.dart';
+import 'package:health/feature/account/presentation/views/widgets/medical_test_view_body.dart';
 
-class FavouriteDoctorsView extends StatelessWidget {
-  const FavouriteDoctorsView({super.key});
-  static const String routeName = '/favourite-doctors';
+import '../../../home/presentation/views/home_view.dart';
+
+class MedicalTestView extends StatelessWidget {
+  const MedicalTestView({super.key});
+  static const String routeName = '/MedicalTestView';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: const Text('الاطباء المفضلة'),
+        title: const Text('فحوصات طبية'),
+        centerTitle: true,
         leading: IconButton(
           onPressed: () {
             Navigator.pushReplacementNamed(
@@ -24,7 +26,7 @@ class FavouriteDoctorsView extends StatelessWidget {
           ),
         ),
       ),
-      body: FavouriteDoctorsViewBody(),
+      body: MedicalTestViewBody(),
     );
   }
 }

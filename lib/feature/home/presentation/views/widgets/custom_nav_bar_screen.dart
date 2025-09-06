@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:health/core/utils/app_assets.dart';
 import 'package:health/core/utils/app_colors.dart';
-import 'package:health/feature/home/presentation/views/doctors_view.dart';
-import 'package:health/feature/home/presentation/views/medical_services_view.dart';
-import 'package:health/feature/home/presentation/views/my_account_view.dart';
-import 'package:health/feature/home/presentation/views/other_view.dart';
+import 'package:health/feature/doctors/presentation/views/doctors_view.dart';
+import 'package:health/feature/medical_services/presentation/views/medical_services_view.dart';
+import 'package:health/feature/account/presentation/views/my_account_view.dart';
+import 'package:health/feature/others/presentation/views/other_view.dart';
 import 'package:health/feature/home/presentation/views/widgets/home_view_body.dart';
 import 'bottom_nave_item.dart';
 

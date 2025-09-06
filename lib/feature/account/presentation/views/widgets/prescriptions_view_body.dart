@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:health/feature/home/presentation/views/widgets/custom_prescription_item.dart';
+import 'package:health/feature/account/presentation/views/widgets/custom_prescription_item.dart';
 
 class PrescriptionsViewBody extends StatelessWidget {
   const PrescriptionsViewBody({super.key});
