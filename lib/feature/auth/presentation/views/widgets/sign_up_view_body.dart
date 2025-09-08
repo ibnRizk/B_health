@@ -53,7 +53,7 @@ class SignUpViewBody extends StatelessWidget {
                         style: FontStyles.font14bold,
                       ),
                       SizedBox(height: 6.h),
-                      CustomphoneTextField(
+                      CustomInputTextField(
                         method: LoginMethod.phone,
                         controller: TextEditingController(),
                       ),

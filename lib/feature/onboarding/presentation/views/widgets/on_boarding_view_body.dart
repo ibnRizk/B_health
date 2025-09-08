@@ -112,6 +112,8 @@
 // }
 
 import 'package:flutter/material.dart';
+import 'package:health/constants.dart';
+import 'package:health/core/services/shared_preferences_singleton.dart';
 import 'package:health/core/utils/app_assets.dart';
 
 import '../../../../auth/presentation/views/login_view.dart';
@@ -215,6 +217,11 @@ class _OnBoardingViewBodyState
                               Curves.fastLinearToSlowEaseIn,
                         );
                       } else {
+                        Prefs.setBool(
+                          kisOnBoardingViewSeen,
+                          true,
+                        );
+
                         Navigator.pushReplacementNamed(
                           context,
                           LoginView.routeName,

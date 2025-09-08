@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:health/constants.dart';
+import 'package:health/core/services/shared_preferences_singleton.dart';
 import 'package:health/core/utils/app_assets.dart';
 import 'package:health/core/utils/app_colors.dart';
 import 'package:health/feature/auth/presentation/views/login_view.dart';
@@ -68,6 +70,10 @@ class OnBoardingData extends StatelessWidget {
                     children: [
                       TextButton(
                         onPressed: () {
+                          Prefs.setBool(
+                            kisOnBoardingViewSeen,
+                            true,
+                          );
                           Navigator.pushReplacementNamed(
                             context,
                             LoginView.routeName,

@@ -4,11 +4,11 @@ import 'package:health/core/utils/app_assets.dart';
 
 enum LoginMethod { phone, fileNumber, nationalId }
 
-class CustomphoneTextField extends StatelessWidget {
+class CustomInputTextField extends StatelessWidget {
   final LoginMethod method;
   final TextEditingController controller;
 
-  const CustomphoneTextField({
+  const CustomInputTextField({
     super.key,
     required this.method,
     required this.controller,
@@ -23,7 +23,7 @@ class CustomphoneTextField extends StatelessWidget {
           color: Colors.white,
           boxShadow: AppFunctions.generalBoxShadow,
         ),
-        child: TextField(
+        child: TextFormField(
           textAlign: TextAlign.right,
           controller: controller,
           keyboardType: _getKeyboardType(),
@@ -34,6 +34,40 @@ class CustomphoneTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
           ),
+          validator: (value) {
+            if (value == null || value.trim().isEmpty) {
+              return 'من فضلك أدخل ${_getHintText()}';
+            }
+            if (method == LoginMethod.phone &&
+                value.length < 10) {
+              return 'رقم الهاتف غير صحيح';
+            }
+            if (method == LoginMethod.nationalId) {
+              if (value.length != 14) {
+                return 'الهوية الوطنية يجب أن تكون 14 رقم';
+              }
+              if (!RegExp(r'^[0-9]{14}$').hasMatch(value)) {
+                return 'الهوية الوطنية يجب أن تحتوي على أرقام فقط';
+              }
+
+              int century = int.parse(value[0]);
+              int year = int.parse(value.substring(1, 3));
+              int month = int.parse(value.substring(3, 5));
+              int day = int.parse(value.substring(5, 7));
+
+              year = (century == 2 ? 1900 : 2000) + year;
+
+              try {
+                DateTime dob = DateTime(year, month, day);
+                if (dob.isAfter(DateTime.now())) {
+                  return 'تاريخ ميلاد غير صالح';
+                }
+              } catch (e) {
+                return 'تاريخ ميلاد غير صالح';
+              }
+            }
+            return null;
+          },
         ),
       ),
     );
@@ -71,7 +105,6 @@ class CustomphoneTextField extends StatelessWidget {
               width: 24,
               height: 16,
             ),
-
             const SizedBox(width: 4),
             const Text(
               "+20",
@@ -88,59 +121,5 @@ class CustomphoneTextField extends StatelessWidget {
       );
     }
     return null;
-  }
-}
-
-// مثال على الاستخدام
-class MyForm extends StatefulWidget {
-  const MyForm({super.key});
-
-  @override
-  State<MyForm> createState() => _MyFormState();
-}
-
-class _MyFormState extends State<MyForm> {
-  LoginMethod currentMethod = LoginMethod.phone;
-  final controller = TextEditingController();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextButton(
-              onPressed: () => setState(
-                () => currentMethod = LoginMethod.phone,
-              ),
-              child: const Text("تسجيل برقم الهاتف"),
-            ),
-            TextButton(
-              onPressed: () => setState(
-                () =>
-                    currentMethod = LoginMethod.fileNumber,
-              ),
-              child: const Text("تسجيل برقم الملف"),
-            ),
-            TextButton(
-              onPressed: () => setState(
-                () =>
-                    currentMethod = LoginMethod.nationalId,
-              ),
-              child: const Text("تسجيل بالهوية"),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 20),
-
-        // الـ Custom Text Field
-        CustomphoneTextField(
-          method: currentMethod,
-          controller: controller,
-        ),
-      ],
-    );
   }
 }
