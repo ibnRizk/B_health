@@ -6,11 +6,17 @@ class CustomTextField extends StatelessWidget {
   final String hintText;
   final Widget? image;
   final TextAlign? textAlign;
+  final FocusNode?
+  focusNode; // إضافة FocusNode للتحكم بالكيبورد
+  final bool autofocus; // إمكانية تفعيل autofocus
+
   const CustomTextField({
     super.key,
     required this.hintText,
     this.image,
     this.textAlign,
+    this.focusNode,
+    this.autofocus = false,
   });
 
   @override
@@ -18,15 +24,15 @@ class CustomTextField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Container(
-        margin: EdgeInsets.symmetric(
-          vertical: 5,
-        ), // مسافة حوالين الـ TextField
+        margin: const EdgeInsets.symmetric(vertical: 5),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
           boxShadow: AppFunctions.generalBoxShadow,
         ),
         child: TextField(
+          focusNode: focusNode,
+          autofocus: autofocus,
           decoration: InputDecoration(
             prefixIcon: image,
             hintText: hintText,
@@ -34,7 +40,7 @@ class CustomTextField extends StatelessWidget {
             alignLabelWithHint: true,
             hintTextDirection: TextDirection.rtl,
             border: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(
+            contentPadding: const EdgeInsets.symmetric(
               horizontal: 10,
               vertical: 4,
             ),

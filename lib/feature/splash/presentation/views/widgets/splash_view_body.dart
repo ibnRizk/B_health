@@ -7,6 +7,8 @@ import 'package:health/core/utils/app_colors.dart';
 import 'package:health/feature/auth/presentation/views/login_view.dart';
 import 'package:health/feature/onboarding/presentation/views/onboarding_view.dart';
 
+import '../../../../home/presentation/views/home_view.dart';
+
 class SplashViewBody extends StatefulWidget {
   const SplashViewBody({super.key});
 
@@ -49,21 +51,30 @@ class _SplashViewBodyState extends State<SplashViewBody> {
   }
 
   void excuteNaviagtion() {
-    bool isOnBoardingViewSeen = Prefs.getBool(
-      kisOnBoardingViewSeen,
-    );
+    bool isOnBoardingViewSeen =
+        Prefs.getBool(kisOnBoardingViewSeen) ?? false;
+    String? userName = Prefs.getString('userName');
+
     Future.delayed(const Duration(seconds: 4), () {
       if (mounted) {
-        if (isOnBoardingViewSeen) {
-          Navigator.pushReplacementNamed(
-            context,
-            LoginView.routeName,
-          );
-        } else {
+        if (!isOnBoardingViewSeen) {
+          // أول مرة → يروح Onboarding
           Navigator.pushReplacementNamed(
             context,
             OnboardingView.routeName,
           );
+        } else {
+          if (userName != null) {
+            Navigator.pushReplacementNamed(
+              context,
+              HomeView.routeName,
+            );
+          } else {
+            Navigator.pushReplacementNamed(
+              context,
+              LoginView.routeName,
+            );
+          }
         }
       }
     });
