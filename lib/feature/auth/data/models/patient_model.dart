@@ -1,4 +1,4 @@
-class Patient {
+class Patientt {
   final int code;
   final String userName;
   final String customCode;
@@ -23,7 +23,7 @@ class Patient {
   final String image;
   final String smsCode;
 
-  Patient({
+  Patientt({
     required this.code,
     required this.userName,
     required this.customCode,
@@ -49,8 +49,8 @@ class Patient {
     required this.smsCode,
   });
 
-  factory Patient.fromJson(Map<String, dynamic> json) {
-    return Patient(
+  factory Patientt.fromJson(Map<String, dynamic> json) {
+    return Patientt(
       code: json['code'],
       userName: json['userName'],
       customCode: json['customCode'],
@@ -80,7 +80,7 @@ class Patient {
 
 class LoginResponse {
   final bool success;
-  final Patient patient;
+  final Patientt patient;
 
   LoginResponse({
     required this.success,
@@ -92,7 +92,7 @@ class LoginResponse {
   ) {
     return LoginResponse(
       success: json['success'],
-      patient: Patient.fromJson(json['patient']),
+      patient: Patientt.fromJson(json['patient']),
     );
   }
 }
